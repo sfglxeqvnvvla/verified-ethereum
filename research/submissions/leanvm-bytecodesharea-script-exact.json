@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM bytecodeShareA script exact: ten sends matching verifier bytecodeShare reads, four challenges, short stream stuck, wire pair-sum identity (0 hypotheses)",
+  "claim": "Lean 4.36 formalization over the pinned leanVM prover (imports [Statement.Prover.Bus], LeanVM@b813e679) of the exact move specification of bytecodeShareA, the honest prover script for the bus bytecode share, read through a deterministic script interpreter runS (sends collected in order, challenges consumed in order, grind/commit/query moves and a short challenge stream stuck). Normative clause (verifier wire correspondence, not a helper-only script lemma): bytecodeShareA is the final component of the pinned busFast prover script (Statement/Prover/Bus.lean), and its ten sends are exactly, in order, the scalars the verifier's bytecodeShare (Statement/Verifier/Bus.lean, called by verifyBusBalance in step 3, the bus phase, of verifyExecution) reads from the proof: first the share scalar (readScalar), then the two wire scalars of each of the busBits = 4 plain sumcheck rounds (sumcheck share 3 (List.replicate busBits none)), and finally the value scalar (readScalar), after which bytecodeShare requires claim = dot (eqKernel slotPoint) weights * value. Component (3) is the per-round g(0) + g(1) pair-sum identity on which the verifier's plain-mode round reconstruction rests, so the package pins the exact prover-to-verifier wire frontier of the bytecode share: any short challenge stream leaves the script stuck before the verifier's reads can be completed, and four challenges determine the full ten-scalar wire. BytecodeShareExact.result proves, for every weight list, slot array and challenge stream, with 0 hypotheses: (1) on four challenges r1..r4 followed by any rest, the script sends exactly ten scalars and leaves rest unconsumed: first the share dot w slots, then for each of the four plain sumcheck rounds the two wire scalars of prodRound at the successively prodFold-ed state (its constant and quadratic coefficients, the linear one omitted), and finally the first entry of the four-times-folded slot table; no grind, commit or query move occurs, the round grind being zero bits; (2) on fewer than four challenges the run is stuck (none), so exactly four challenges are necessary and sufficient; (3) each round's wire carries exactly two scalars and the round polynomial satisfies g(0) + g(1) = the pair sum of the two tables over their adjacent entry pairs, the claim the verifier's plain-mode reconstruction checks, and each round's wire list has length exactly two.",
+  "novelty": "No credited submission, no bricks-index entry and no open or merged PR mentions bytecodeShareA: searched 665 credited research/submissions slugs (bytecodesharea: 0 hits; bytecode-share only in the terminal-binding and transport slugs, which treat the verifier's bytecodeShare), the live bricks index (626 indexed; symbol bytecodeShareA: 0 matches), all 2988 open+merged PR titles (bytecodesharea: 0 hits) and GitHub PR search (bytecodeShareA: 0 hits; BytecodeShareExact: 0 hits) on 2026-12-16. The nearest work treats the verifier side or the generic sumcheck prover: the verifier's four plain count-3 rounds and eqKernel terminal check, bytecode-share soundness and terminal binding, sparse transcript conformance, a generic sumcheckBy interpreter, and prodRound/prodFold evaluation. None states the pinned bytecodeShareA script's exact ten-send/four-challenge move specification with the short-stream stuck dichotomy and the round pair-sum identity. Frontier connection: the classified sends are verbatim the proof scalars read by the verifier's bytecodeShare inside verifyBusBalance (step 3 of verifyExecution) — share, four plain rounds' wire pairs, final value, then the require claim = dot (eqKernel slotPoint) weights * value — so this is the exact wire frontier between the pinned prover script and the top-level verifier entrance, not a routine unfolding or helper-only statement about sumcheckBy.",
+  "prior_art": [
+    {
+      "reference": "closed PR 2176 Bytecode share exact: four plain count-3 sumcheck rounds, zero grind, eqKernel terminal check",
+      "relationship": "The verifier's bytecodeShare rounds and terminal check. This package is the prover script bytecodeShareA itself: its exact sends, challenge consumption and stuck frontier under a script interpreter."
+    },
+    {
+      "reference": "open PR 482 leanVM's bytecode share is sound: a wrong share survives bytecodeShare's slot sumcheck and the step-8 evaluation for at most 8/2^128",
+      "relationship": "Soundness error of the verifier check. No prover-script move specification, send list or short-stream classification."
+    },
+    {
+      "reference": "merged PR 632 Sparse leanVM bytecode-share prover transcript conformance and exact omitted-slot vanishing converse; merged PR 1184 bytecode share terminal trichotomy",
+      "relationship": "Transcript conformance in the sparse regime and terminal-value binding. Neither gives the unconditional ten-send exact specification for arbitrary weights, slots and challenges, nor the unconditional move specification."
+    },
+    {
+      "reference": "open PR 2547 leanVM sumcheckBy exact: deterministic script interpreter, challenges/state/wire sent, no run on short stream; closed PR 2664 SumcheckBy append exact",
+      "relationship": "Generic sumcheckBy over arbitrary modes, rounds and folds. This package instantiates the pinned bytecodeShareA composition (share send, four plain prodRound/prodFold rounds at busBits, final folded-slot send) and identifies the share and final folded-slot scalars; the generic result does not name bytecodeShareA, dot, or the slot evaluation."
+    },
+    {
+      "reference": "merged PR 879 prodRound round polynomial evaluates to the folded product sum (prodRound, prodFold, sumCoeffs); open PR 2189 MLE bilinearity exact: foldPairsA/mleA homogeneity, prodRound scaling",
+      "relationship": "Round-polynomial evaluation and homogeneity lemmas. Here the round identity g(0)+g(1) = pair sum is one component of the script specification, alongside the exact sends and stuck dichotomy."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Bus.lean",
+      "relationship": "Pinned source of bytecodeShareA and bytecodeSlotsA; imported unchanged. The interpreter, move classification and evaluation bridge are proved here."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Script.lean",
+      "relationship": "Pinned source of Script, sendE/sendList/sampleE/grindBits, wire, roundGrind and sumcheckBy; imported unchanged via Statement.Prover.Bus."
+    }
+  ],
+  "research_direction": "leanVM bus bytecode share prover script: exact sends/challenges specification of bytecodeShareA and its final slot evaluation",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Bus.lean",
+        "title": "leanVM prover bus phase (pinned source)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Defines bytecodeShareA (share send, busBits plain prodRound/prodFold sumcheck, final folded slot entry) classified here.",
+        "priority_evidence": "Pinned at b813e679 before this proof; credited/bricks/PR search on 2026-12-16 found no bytecodeShareA entry."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Mle.lean",
+        "title": "leanVM prover multilinear tables (pinned source)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Defines prodRound, prodFold, foldPairsA and mleA; the final-scalar bridge to the verifier's multilinearEval is proved here.",
+        "priority_evidence": "Pinned at b813e679 before this proof."
+      }
+    ],
+    "discovery_basis": "Searched 665 credited research/submissions slugs (bytecodesharea: 0 hits), the live bricks index (626 indexed; symbol bytecodeShareA: 0 matches), all 2988 open+merged PR titles (bytecodesharea: 0 hits) and GitHub PR search (bytecodeShareA and BytecodeShareExact: 0 hits) on 2026-12-16. Nearest neighbours (verifier rounds PR 2176, soundness PR 482, sparse conformance PR 632, terminal trichotomy PR 1184, generic sumcheckBy PR 2547/2664, prodRound PR 879/2189) are distinguished in prior_art. Search limits: PR bodies were searched by symbol through GitHub search, so a body avoiding the symbol could in principle overlap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-bytecodesharea-script-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-bytecodesharea-script-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected bytecodeShareA by credited/bricks/open+merged PR competition search after the table-leaf and announced-sizes targets were found occupied; stated and proved the exact ten-send/four-challenge specification, short-stream stuck dichotomy, round wire length and g(0)+g(1) pair-sum identity in Lean 4.36.0 anchored to pinned Statement.Prover.Bus bytecodeShareA, verified locally with lean --trust=0 exit 0 and axioms propext/Classical.choice/Quot.sound only."
+  },
+  "limitations": "The specification is for the pinned prover script bytecodeShareA under the stated deterministic interpreter (grind/commit/query moves stuck, which the script never makes); it is not a soundness or completeness theorem for the verifier's bytecodeShare, nor a statement about the Rust prover. No size hypothesis is made on the weight list or slot array, so entries past the tables read as the pinned getD defaults do. No milestone statement is claimed."
+}
