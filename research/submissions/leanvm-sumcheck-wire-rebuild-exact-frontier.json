@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM sumcheck wire reconstruction exact frontier: derived-coefficient iff in both modes, unique reconstructing claim, claim-error transport",
+  "claim": "Lean 4.36 formalization over the pinned leanVM prover/verifier (imports [Statement.Prover.Script], LeanVM@b813e679) of the exact reconstruction frontier of a sumcheck round: the prover sends wire mode c (all coefficients but the linear one in plain mode, all but the constant one in equality mode) and the verifier rebuilds the omitted coefficient from the running claim, as in sumcheckRoundPoly. WireRebuildExact.result proves, for all coefficient lists, claims, equality factors and challenges, with 0 hypotheses beyond the length the round needs: (1) plain mode, length at least 2: the rebuilt list equals c iff polyEval c 0 + polyEval c 1 = claim; (2) equality mode, length at least 1: the rebuilt list equals c iff (1 + r) * polyEval c 0 + r * polyEval c 1 = claim; (3) in plain mode exactly one claim value reconstructs c, namely polyEval c 0 + polyEval c 1; (4) claim-error transport: at every challenge x the rebuilt polynomial's value is polyEval c x plus the claim error (claim + polyEval c 0 + polyEval c 1) * x in plain mode, and plus the constant claim error claim + (1 + r) * polyEval c 0 + r * polyEval c 1 in equality mode, so a wrong claim shifts the next sumcheck claim by exactly that amount and no other coefficient is touched. The frontier connection is the sumcheck round every phase runs (bus, table, Keccak and WHIR sumchecks all read round polynomials this way): the omitted coefficient is bound exactly by the claim identity, and the error a false claim injects into the folded claim is classified exactly in both modes.",
+  "novelty": "No credited submission, no bricks-index entry and no open or merged PR states the wire reconstruction frontier: searched 687 credited research/submissions slugs (wire-rebuild: 0 hits), the live bricks index (648 indexed; queries 'Script.wire', 'wire reconstruction sumcheck' and 'sumcheck wire round trip': 0 matches), all 3278 open+closed PR titles (max PR 3363; 'wire rebuild': 0 hits) and GitHub PR search for Script.wire (0 hits) on 2026-12-19. The nearest work proves the round polynomial's docstring identity for the verifier's rebuilt list (merged PR 710), the fabricated-coefficient defect at count below 2 (merged PR 847), the empty-plain wire defect (merged PR 927), the sumcheck/table-sumcheck interface (merged PR 1185) and the claim-slope frontier across rounds (closed PR 2964). None states the reconstruction iff against the prover's own coefficient list c in both modes, the uniqueness of the reconstructing claim, or the exact claim-error transport to the folded claim at an arbitrary challenge. It is a different structural family from the verifyKeccak slices gate now in judging as open PR 3359 (sumcheck wire reconstruction, not a Keccak opening gate).",
+  "prior_art": [
+    {
+      "reference": "merged PR 710 leanVM sumcheck round polynomial satisfies its docstring identity: plain q(0)+q(1)=claim, equality (1+r)q(0)+r q(1)=claim",
+      "relationship": "Proves the identity for the list the verifier rebuilds from the wire scalars. This package is the converse frontier against the prover's coefficient list c: reconstruction equals c iff the identity holds for c, the reconstructing claim is unique, and a claim error transports to the folded claim by an exact amount at every challenge."
+    },
+    {
+      "reference": "merged PR 847 sumcheckRoundPoly count defect: plain length max count 2, equality max count 1, count<2 fabricates coefficients",
+      "relationship": "Degenerate-count fabrication in the verifier program. This package assumes the lengths a real round has (at least 2 plain, at least 1 equality) and classifies reconstruction, uniqueness and error transport there; no defect is claimed."
+    },
+    {
+      "reference": "merged PR 927 leanVM Prover.wire empty-plain defect: plain mode fabricates [0] from no coefficients, equality mode emits []",
+      "relationship": "The empty-list wire. Here c has the length of a genuine round polynomial and the statement is the reconstruction frontier, not the empty case."
+    },
+    {
+      "reference": "merged PR 1185 leanVM sumcheck and table-sumcheck interface is exact: round-polynomial identities, chain fold, tableWeights entries, tableTerms final sum",
+      "relationship": "Interface identities of the verifier sumcheck and table sumcheck. It does not state the wire-to-coefficients reconstruction iff, claim uniqueness, or claim-error transport."
+    },
+    {
+      "reference": "closed PR 2964 leanVM sumcheck exact claim-slope frontier: transcript independent of initial claim, final shift is plain-challenge product times claim shift",
+      "relationship": "Multi-round claim-shift slope over a whole sumcheck transcript. This package is the single-round wire reconstruction: which claim reconstructs c, and the exact per-round error term in both plain and equality modes."
+    },
+    {
+      "reference": "open PR 3359 leanVM verifyKeccak final requires exact frontier: slices-gate dot image and multilinear-factor dichotomies",
+      "relationship": "The claim now in judging on this track, a Keccak input-opening gate classification. Different family: sumcheck round wire reconstruction, no Keccak gate, no dot functional."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Script.lean",
+      "relationship": "Pinned source of wire and roundGrind; imported unchanged. The reconstruction frontier is proved here from those definitions together with polyEval and sumE."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Bus.lean",
+      "relationship": "Pinned source of sumcheckRoundPoly, whose derived-coefficient formulas are the reconstruction classified here."
+    }
+  ],
+  "research_direction": "leanVM sumcheck rounds: exact wire reconstruction frontier in plain and equality modes (derived-coefficient iff, unique claim, claim-error transport)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Script.lean",
+        "title": "leanVM prover script and sumcheck prover (pinned source)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Defines wire, the coefficients the wire carries in each mode; imported and classified here.",
+        "priority_evidence": "Pinned at b813e679 before this proof; credited/bricks/PR search on 2026-12-19 found no wire reconstruction frontier."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Bus.lean",
+        "title": "leanVM verifier sumcheck, bus and table sumcheck (pinned source)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Defines sumcheckRoundPoly deriving the omitted coefficient from the claim in both modes; the reconstruction formulas classified here are exactly its.",
+        "priority_evidence": "Pinned at b813e679 before this proof."
+      }
+    ],
+    "discovery_basis": "Searched 687 credited research/submissions slugs (wire-rebuild: 0 hits), the live bricks index (648 indexed; 'Script.wire', 'wire reconstruction sumcheck', 'sumcheck wire round trip': 0 matches), all 3278 open+closed PR titles (max PR 3363; 'wire rebuild': 0 hits) and GitHub PR search (Script.wire: 0 hits) on 2026-12-19, after the bus table/state leaves target was found already stated by closed PR 2806 and abandoned. Nearest neighbours (merged PR 710, 847, 927, 1185; closed PR 2964; open PR 3359) are distinguished in prior_art. Search limits: PR bodies were searched by symbol through GitHub search, so a body avoiding the symbol could in principle overlap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-sumcheck-wire-rebuild-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-sumcheck-wire-rebuild-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the sumcheck wire reconstruction frontier by credited/bricks/open+closed PR competition search after the bus table/state leaves target was found already stated by closed PR 2806; stated and proved the plain and equality reconstruction iffs, uniqueness of the reconstructing claim in plain mode and exact claim-error transport at every challenge in both modes in Lean 4.36.0 anchored to pinned Statement.Prover.Script wire/roundGrind and polyEval/sumE, verified locally with lean --trust=0 exit 0 under a simulated verifier B_ namespace wrapping, axioms propext/Classical.choice/Quot.sound only, and per-component decide/simp/aesop/norm_num triviality self-check 0 of 5 closable."
+  },
+  "limitations": "One sumcheck round's wire reconstruction only, for coefficient lists of genuine round length (at least 2 plain, at least 1 equality): no claim about multi-round transcripts, the Fiat-Shamir sponge, grinding soundness, or Rust simulation. No milestone statement is claimed."
+}
