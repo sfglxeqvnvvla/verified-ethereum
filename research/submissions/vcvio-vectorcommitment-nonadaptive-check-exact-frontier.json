@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "VCVio vector-commitment non-adaptive check exact frontier: least monotone query bound, monotonicity necessary, universal rejection classified",
+  "claim": "VectorCommitmentNonadaptiveExact.result proves the exact frontier of the pinned VCVio non-adaptive vector-commitment check (VectorCommitment.NonadaptiveCheck, the Def 8.1 / Theorem 8.4 condition 1 form of ePrint 2025/2166 that leanPCS/WHIR-style vector commitments are budgeted against, with check query complexity qVC of section 3.5). First, every non-adaptive check has a least monotone query bound: it is monotone, bounds the length of every check log by the opened-set size, is pointwise below every other monotone bound, and is attained exactly as the supremum of log lengths over opened sets of size at most n, so the qVC budget cannot be lowered and the optimum is not merely an infimum. Second, monotonicity of the bound is necessary: an explicit one-position scheme has a pointwise length bound that is not monotone, and for it the budget form fails, a log longer than the bound at a larger budget. Third, universal rejection is classified exactly: a check rejects under every fixed oracle function if and only if its log is unparseable (none) or the log is inconsistent, containing one query with two answers; every consistent parseable log is accepted by the oracle extending it. Finally the check outcome depends only on the oracle values at the logged queries: two oracle functions agreeing on the log give the same deterministic verdict.",
+  "novelty": "Three-gate search on 2026-12-25: NonadaptiveCheck, VectorCommitment and qVC have zero matches in the live bricks index (1110 indexed, symbol and query) and zero open, merged or closed pull requests for NonadaptiveCheck or qVC; no credited submission slug among 1156 covers the vector-commitment check. The pinned upstream module defines the non-adaptive check, proves the budget bound from a given qVC and the deterministic table-check form, but states no least-bound, necessity or universal-rejection result. The exact frontier proved here is the converse boundary of the check budget: the least monotone query bound exists and equals the attained log-length supremum, monotonicity cannot be dropped, and rejection under all oracles happens exactly for unparseable or inconsistent logs. This is the query-budget gate of non-adaptive vector-commitment checking for hash-based SNARGs such as WHIR/leanPCS: the verifier rechecks a fixed log, and this result shows that gate's budget and rejection behaviour are exact.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3059 (open)",
+      "relationship": "leanPCS/WHIR opening transcripts: conflict and compatibility frontiers for k-position PartialVec openings. That is about opening compatibility of the concrete leanPCS transcript; it does not state the pinned VCVio NonadaptiveCheck structure, its qVC query bound, or universal rejection of check logs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3708 (closed)",
+      "relationship": "Exact acceptance frontier of the pinned VCVio salted-Merkle opening verifier checkOn. That classifies acceptance of a Merkle opening against a partial table; it is a different scheme and a different check, with no non-adaptive log, no qVC bound and no least monotone query complexity."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/VectorCommitment/NonadaptiveCheck.lean",
+      "relationship": "The pinned upstream module itself: it defines NonadaptiveCheck and checkOn and proves length_le_of_card_le, checkOn_some and simulateQ_check. It contains no least monotone bound, no monotonicity necessity and no universal-rejection classification; those are new here."
+    }
+  ],
+  "research_direction": "VCVio vector-commitment non-adaptive check: exact least monotone query bound and universal-rejection frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/VectorCommitment/NonadaptiveCheck.lean",
+        "title": "VCVio non-adaptive checks of vector commitments (pinned source)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Supplies VectorCommitment.NonadaptiveCheck, checkOn and the qVC query-complexity clause whose exact frontier is classified here; its header identifies Def 8.1 and Theorem 8.4 condition 1 of ePrint 2025/2166 and the qVC bound of section 3.5.",
+        "priority_evidence": "Pinned at de1c84d6 in Policy v7 before this proof; three-gate search 2026-12-25 (1156 credited slugs, 1110 bricks symbol+query, open+merged+closed PR search with synonyms) found zero coverage of NonadaptiveCheck or qVC."
+      }
+    ],
+    "discovery_basis": "Searched credited slugs (1156), bricks index (1110, symbol and query) and open, merged and closed pull requests for NonadaptiveCheck, VectorCommitment, qVC, non-adaptive check, vector commitment, query log, checkOn and least monotone on 2026-12-25; zero bricks hits, no credited slug, no pull request on the non-adaptive check, only the distinguished neighbours in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-vectorcommitment-nonadaptive-check-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-vectorcommitment-nonadaptive-check-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target by three-gate competition search, stated and proved the exact non-adaptive check frontier in Lean 4.36.0 against the pinned VCVio imports, verified locally with lean --trust=0 (exit 0, axioms propext/Classical.choice/Quot.sound only)."
+  },
+  "limitations": "The result classifies the pinned non-adaptive check structure exactly: it carries no position-binding or hiding advantage bound and no concrete leanPCS instantiation, matching the upstream module's stated scope. The monotonicity counterexample is a one-position scheme, which is exactly what dropping monotonicity would have to survive. No milestone statement is claimed."
+}
